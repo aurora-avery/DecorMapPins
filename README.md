@@ -11,9 +11,9 @@ The addon uses the official **Housing Decor icon** on both the World Map pins an
 ### 🗺 Multi-Level Map Zoom Support
 Pins automatically project and scale across all three map levels:
 - **Continent maps** — see every vendor for an entire region at a glance (pins rendered at 22 px).
-- ![DecorMapPins showing vendor icons on the Broken Isles map](DecorMapPins1.png)
+ ![DecorMapPins showing vendor icons on the Broken Isles map](DecorMapPins1.png)
 - **Zone maps** — full-size pins (28 px) precisely placed within each zone.
-- ![DecorMapPins showing vendor icons on the Broken Isles map](DecorMapPins3.png)
+ ![DecorMapPins showing vendor icons on the Broken Isles map](DecorMapPins3.png)
 - **Capital City & Micro-zone maps** — including Garrisons (Lunarfall / Frostwall), Class Order Halls, Dalaran, Boralus, Dazar'alor, Dornogal, and Silvermoon City.
 
 The coordinate projection uses Blizzard's `C_Map.GetWorldPosFromMapPos` / `C_Map.GetMapPosFromWorldPos` pipeline, so pins placed on zone maps appear correctly when you zoom out to the continent view without any manual offset configuration.
