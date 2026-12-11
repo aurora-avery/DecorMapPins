@@ -24,7 +24,9 @@ local function IsVendorAlreadyKnown(uiMapID, name, x, y)
         end
         return false
     end
-    return CheckList(ns.VendorData[uiMapID]) or CheckList(DecorMapPinsDB.customVendors[uiMapID])
+    return CheckList(ns.VendorData[uiMapID])
+        or CheckList(ns.TimewalkingVendorData and ns.TimewalkingVendorData[uiMapID])
+        or CheckList(DecorMapPinsDB.customVendors[uiMapID])
 end
 
 -------------------------------------------------------------------------------
@@ -76,6 +78,15 @@ function DecorMapPinMixin:OnMouseEnter()
 
     if self.vendorInfo.currency then
         GameTooltip:AddDoubleLine("Currency:", self.vendorInfo.currency, 0.65, 0.85, 1, 1, 1, 1)
+    end
+
+    if self.vendorInfo.covenant then
+        local COVENANT_NAMES = { KYRIAN = "Kyrian", NECROLORD = "Necrolord", NIGHTFAE = "Night Fae", VENTHYR = "Venthyr" }
+        GameTooltip:AddLine((COVENANT_NAMES[self.vendorInfo.covenant] or self.vendorInfo.covenant) .. " covenant vendor", 0.8, 0.6, 1)
+    end
+
+    if self.vendorInfo.timewalking then
+        GameTooltip:AddLine("Timewalking vendor (active this week)", 0.4, 0.8, 1)
     end
 
     if self.vendorInfo.zoneName then
@@ -170,6 +181,16 @@ end
 -------------------------------------------------------------------------------
 -- 5. MapCanvas DataProvider (ElvUI & Native WorldMap Compatible)
 -------------------------------------------------------------------------------
+-- Covenant filter: C_Covenants IDs -> the `covenant` strings used in Data.lua
+-- Set ns.SHOW_ALL_COVENANTS = true to show every covenant's vendors (testing)
+ns.SHOW_ALL_COVENANTS = false
+local COVENANT_KEYS = { [1] = "KYRIAN", [2] = "VENTHYR", [3] = "NIGHTFAE", [4] = "NECROLORD" }
+
+local function GetPlayerCovenantKey()
+    if not (C_Covenants and C_Covenants.GetActiveCovenantID) then return nil end
+    return COVENANT_KEYS[C_Covenants.GetActiveCovenantID()]
+end
+
 DecorMapDataProviderMixin = CreateFromMixins(MapCanvasDataProviderMixin)
 
 function DecorMapDataProviderMixin:RemoveAllData()
@@ -195,6 +216,7 @@ function DecorMapDataProviderMixin:RefreshAllData(fromOnShow)
     local isContinentView = (targetMapInfo.mapType == Enum.UIMapType.Continent)
     local playerFaction = UnitFactionGroup("player")
     local _, playerClass = UnitClass("player") -- e.g. "MAGE", "HUNTER", "PALADIN"
+    local playerCovenant = GetPlayerCovenantKey()
 
     local function ProcessVendorTable(dataTable, isCustomFlag)
         for sourceMapID, vendors in pairs(dataTable) do
@@ -205,8 +227,12 @@ function DecorMapDataProviderMixin:RefreshAllData(fromOnShow)
                 for _, vendor in ipairs(vendors) do
                     local factionMatch = (not vendor.faction) or (vendor.faction == playerFaction)
                     local classMatch = (not vendor.class) or (vendor.class == playerClass)
+                    local covenantMatch = (not vendor.covenant) or ns.SHOW_ALL_COVENANTS
+                        or (vendor.covenant == playerCovenant)
+                    local twMatch = (not vendor.timewalking)
+                        or (ns.IsTimewalkingActive and ns.IsTimewalkingActive(vendor.timewalking))
 
-                    if factionMatch and classMatch then
+                    if factionMatch and classMatch and covenantMatch and twMatch then
                         local projX, projY = GetProjectedMapPosition(sourceMapID, vendor.x, vendor.y, targetMapID)
                         if projX and projY then
                             local pinData = {
@@ -217,6 +243,8 @@ function DecorMapDataProviderMixin:RefreshAllData(fromOnShow)
                                 y = vendor.y,
                                 zoneName = (sourceMapID ~= targetMapID) and sourceMapName or nil,
                                 isCustom = isCustomFlag,
+                                timewalking = vendor.timewalking,
+                                covenant = vendor.covenant,
                             }
                             local pin = mapFrame:AcquirePin(PIN_TEMPLATE, pinData, isContinentView)
                             pin:SetPosition(projX, projY)
@@ -230,6 +258,7 @@ function DecorMapDataProviderMixin:RefreshAllData(fromOnShow)
 
     -- Render Built-In Database + User's Auto-Harvested/Custom Database
     ProcessVendorTable(ns.VendorData, false)
+    if ns.TimewalkingVendorData then ProcessVendorTable(ns.TimewalkingVendorData, false) end
     ProcessVendorTable(DecorMapPinsDB.customVendors, true)
 end
 
@@ -346,6 +375,7 @@ local loader = CreateFrame("Frame")
 loader:RegisterEvent("ADDON_LOADED")
 loader:RegisterEvent("PLAYER_LOGIN")
 loader:RegisterEvent("MERCHANT_SHOW")
+loader:RegisterEvent("COVENANT_CHOSEN")
 
 local function TryRegisterDataProvider()
     if ns.dataProvider then return end
@@ -362,6 +392,9 @@ loader:SetScript("OnEvent", function(self, event, arg1)
     elseif event == "PLAYER_LOGIN" then
         InitDB()
         TryRegisterDataProvider()
+    elseif event == "COVENANT_CHOSEN" then
+        -- Swapped covenants: re-filter pins
+        if ns.dataProvider then ns.dataProvider:RefreshAllData() end
     elseif event == "MERCHANT_SHOW" then
         -- Wait a brief moment for merchant item data to cache, then check for Decor
         C_Timer.After(0.3, function()

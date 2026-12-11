@@ -12,6 +12,8 @@ ns.ICON_PATH = "Interface\\AddOns\\" .. addonName .. "\\DecorIcon.png"
     - faction  : "Alliance" or "Horde" (only displays on matching faction characters)
     - class    : "MAGE", "HUNTER", "PALADIN", etc. (only displays on matching class characters)
     - race     : "NightElf", "DarkIronDwarf", etc. (optional note/filter)
+    - covenant : "KYRIAN", "NECROLORD", "NIGHTFAE", "VENTHYR" (only shows if that is your active covenant)
+    - timewalking : "CLASSIC","TBC","WOTLK","CATA","MOP","WOD","LEGION","BFA","SL","DF" (only shows during that Timewalking week) -- put these in ns.TimewalkingVendorData below
 ]]
 
 ns.VendorData = {
@@ -57,6 +59,8 @@ ns.VendorData = {
     },
     [241] = { -- Twilight Highlands
         { x = 49.6, y = 29.6, name = "Breana Bitterbrand", note = "Thundermar", currency = "Gold", faction = "Alliance" },
+        { x = 79.2, y = 76.6, name = "Brundall Chiselgut", note = "Metal Trader", currency = "Gold" },
+        { x = 77.3, y = 53.2, name = "Kuldar Steeltooth", note = "Metal Trader", currency = "Gold" },
     },
 
     ---------------------------------------------------------------------------
@@ -105,6 +109,8 @@ ns.VendorData = {
     [390] = { -- Vale of Eternal Blossoms
         { x = 82.8, y = 30.4, name = "Lali the Assistant", note = "Mogu'shan Palace - Lorewalking Decor", currency = "Gold" },
         { x = 82.2, y = 29.4, name = "Tan Shin Tiao", note = "Mogu'shan Palace - Lorewalkers Quartermaster", currency = "Gold" },
+        { x = 84.2, y = 62.8, name = "Jaluu the Generous", note = "Golden Lotus QM (Shrine of Seven Stars)", currency = "Gold", faction = "Alliance" },
+        { x = 63.0, y = 22.0, name = "Jaluu the Generous", note = "Golden Lotus QM (Shrine of Two Moons)", currency = "Gold", faction = "Horde" },
     },
 
     ---------------------------------------------------------------------------
@@ -115,6 +121,7 @@ ns.VendorData = {
     },
     [539] = { -- Shadowmoon Valley (Draenor)
         { x = 59.0, y = 26.4, name = "Draenei Furnishings Merchant", note = "Elodor", currency = "Garrison Resources / Gold", faction = "Alliance" },
+        { x = 45.7, y = 26.5, name = "Mokarg", note = "Exile's Rise - Decor & Blacksmith Supplies", currency = "Garrison Resources" },
     },
     [542] = { -- Spires of Arak
         { x = 46.6, y = 45.0, name = "Ruuan the Seer", note = "Arakkoa Outcasts Quartermaster", currency = "Apexis Crystals / Gold" },
@@ -137,6 +144,8 @@ ns.VendorData = {
     [627] = { -- Dalaran (Broken Isles)
         { x = 43.6, y = 49.2, name = "Rasil Fireborne", note = "Dalaran Decor Vendor", currency = "Order Resources / Gold" },
         { x = 67.0, y = 33.0, name = "Halenthos Brightstride", note = "Horde Inn (Sunreaver's Sanctuary)", currency = "Gold", faction = "Horde" },
+        { x = 43.9, y = 46.6, name = "Jepetto Joybuzz", note = "Toymaker", currency = "Order Resources" },
+        { x = 38.1, y = 41.5, name = "Sellemental", note = "Postmaster's Office (entrance 33.2, 31.7; needs achievement)", currency = "Order Resources" },
     },
     [630] = { -- Azsuna
         { x = 47.8, y = 23.2, name = "Berazus", note = "Leyhollow", currency = "Order Resources / Gold" },
@@ -156,6 +165,8 @@ ns.VendorData = {
         { x = 49.6, y = 62.8, name = "Jocenna", note = "Concourse of Destiny", currency = "Ancient Mana / Gold" },
         { x = 34.8, y = 48.1, name = "First Arcanist Thalyssra", note = "Shal'Aran - Nightfallen Quartermaster", currency = "Ancient Mana / Order Resources" },
         { x = 26.2, y = 32.2, name = "Sileas Duskvine", note = "Irongrove Retreat", currency = "Ancient Mana / Gold" },
+        { x = 50.8, y = 77.8, name = "Sundries Merchant", note = "Suramar City - Ancient Mana Goods", currency = "Ancient Mana" },
+        { x = 45.6, y = 69.2, name = "Mynde", note = "Suramar Stepping Stone (50) & Stepping Stone Set (125)", currency = "Ancient Mana" },
     },
     [940] = { -- The Vindicaar (Argus / Eredath)
         { x = 68.2, y = 56.9, name = "Toraan the Revered", note = "Argussian Reach Quartermaster (Vindicaar)", currency = "Veiled Argunite / Gold" },
@@ -171,7 +182,8 @@ ns.VendorData = {
         { x = 58.8, y = 43.4, name = "Falara Nightsong", note = "Demon Hunter Order Hall", currency = "Order Resources", class = "DEMONHUNTER" },
     },
     [747] = { -- The Dreamgrove (Druid)
-        { x = 40.4, y = 21.4, name = "Amurra Thistledew & Skysea Wanderer", note = "Druid Order Hall", currency = "Order Resources", class = "DRUID" },
+        { x = 40.4, y = 21.4, name = "Amurra Thistledew", note = "Druid Order Hall", currency = "Order Resources", class = "DRUID" },
+        { x = 61.6, y = 35.6, name = "Skysea Wanderer", note = "Druid Order Hall - Decor Specialist", currency = "Order Resources", class = "DRUID" },
     },
     [739] = { -- Trueshot Lodge (Hunter)
         { x = 45.6, y = 48.0, name = "Outfitter Reynolds", note = "Hunter Order Hall", currency = "Order Resources", class = "HUNTER" },
@@ -217,6 +229,7 @@ ns.VendorData = {
     [1165] = { -- Dazar'alor
         { x = 36.0, y = 61.0, name = "T'lama", note = "The Great Seal", currency = "War Resources", faction = "Horde" },
         { x = 51.2, y = 95.2, name = "Provisioner Mukra", note = "Port of Zandalar", currency = "War Resources / Honorbound Service Medal", faction = "Horde" },
+        { x = 42.1, y = 35.3, name = "Ayan'wu", note = "Terrace of Crafters - Botanist & Decor", currency = "War Resources", faction = "Horde" },
     },
     [862] = { -- Zuldazar
         { x = 58.0, y = 62.6, name = "Arcanist Peroleth", note = "Port of Zandalar", currency = "War Resources", faction = "Horde" },
@@ -234,6 +247,29 @@ ns.VendorData = {
     [1543] = { -- The Maw
         { x = 46.8, y = 41.6, name = "Ve'nari", note = "Ve'nari's Refuge", currency = "Stygia" },
     },
+    [1670] = { -- Oribos
+        { x = 61.7, y = 72.2, name = "Acquirer Ta'gosh", note = "Ring of Fates - Curiosity Vendor (Broker decor)", currency = "Reservoir Anima" },
+    },
+
+    -- Covenant sanctum vendors (Patch 12.1.5). Entries with `covenant` only
+    -- show on characters whose active covenant matches.
+    [1533] = { -- Bastion (Elysian Hold - Kyrian)
+        { x = 52.2, y = 47.1, name = "Adjunct Nikos", note = "Elysian Hold - Ascended Quartermaster", currency = "Reservoir Anima", covenant = "KYRIAN" },
+        { x = 52.4, y = 47.1, name = "Curator Ilaros", note = "Elysian Hold - Kyrian Decor Specialist", currency = "Reservoir Anima", covenant = "KYRIAN" },
+    },
+    [1536] = { -- Maldraxxus (Seat of the Primus - Necrolord)
+        { x = 50.8, y = 53.4, name = "Nalcorn Talsen", note = "Seat of the Primus - Undying Army Quartermaster", currency = "Reservoir Anima", covenant = "NECROLORD" },
+        { x = 50.8, y = 53.4, name = "Collector Xorik", note = "Seat of the Primus - Necrolord Decor Specialist", currency = "Reservoir Anima", covenant = "NECROLORD" },
+    },
+    [1565] = { -- Ardenweald (Heart of the Forest - Night Fae)
+        { x = 48.5, y = 50.4, name = "Aithlyn", note = "Heart of the Forest - Wild Hunt Quartermaster", currency = "Reservoir Anima", covenant = "NIGHTFAE" },
+        { x = 48.9, y = 53.1, name = "Lunelle", note = "Heart of the Forest - Night Fae Decor Specialist", currency = "Reservoir Anima", covenant = "NIGHTFAE" },
+    },
+    [1525] = { -- Revendreth (Darkhaven is a public hub, so no covenant filter)
+        { x = 61.3, y = 63.8, name = "Mistress Mihaela", note = "Darkhaven - Court of Harvesters Quartermaster", currency = "Reservoir Anima" },
+        { x = 61.9, y = 63.8, name = "Verayn", note = "Darkhaven (upstairs) - Venthyr Decor Specialist", currency = "Reservoir Anima" },
+        { x = 73.1, y = 52.6, name = "Mumples", note = "Revendreth-themed plants, hedges & trees (19 decor)", currency = "Reservoir Anima" },
+    },
 
     ---------------------------------------------------------------------------
     -- DRAGONFLIGHT
@@ -246,6 +282,12 @@ ns.VendorData = {
     },
     [2022] = { -- The Waking Shores
         { x = 61.8, y = 73.8, name = "Lifecaller Tzadrak", note = "Ruby Life Pools", currency = "Dragon Isles Supplies" },
+        { x = 60.3, y = 71.9, name = "Kskeiton", note = "Ruby Lifeshrine (wanders)", currency = "Dragon Isles Supplies" },
+        { x = 25.2, y = 55.8, name = "Lorena Belle", note = "Obsidian Throne - Wrathion's Quartermaster", currency = "Dragon Isles Supplies" },
+        { x = 26.6, y = 62.4, name = "Atticus Belle", note = "Obsidian Throne - Wrathion Asst. QM", currency = "Dragon Isles Supplies" },
+        { x = 24.6, y = 56.8, name = "Samia Inkling", note = "Obsidian Throne - Sabellian's Quartermaster", currency = "Dragon Isles Supplies" },
+        { x = 27.6, y = 56.2, name = "Xaldrass", note = "Obsidian Throne - Asst. Quartermaster", currency = "Dragon Isles Supplies" },
+        { x = 47.8, y = 82.0, name = "Rae'ana", note = "Dragonscale Basecamp", currency = "Dragon Isles Supplies" },
     },
     [2024] = { -- The Azure Span
         { x = 46.2, y = 40.8, name = "Provisioner Aristta", note = "Research Camp", currency = "Mysterious Fragments / Supplies" },
@@ -285,9 +327,31 @@ ns.VendorData = {
     },
     [2346] = { -- Undermine
         { x = 43.2, y = 50.6, name = "Stacks Topskimmer", note = "Incontinental Hotel", currency = "Resonance Crystals / Gold" },
+        { x = 63.2, y = 16.8, name = "Boatswain Hardee", note = "Blackwater Quartermaster", currency = "Resonance Crystals" },
+        { x = 27.2, y = 72.4, name = "Lab Assistant Laszly", note = "Steamwheedle Quartermaster", currency = "Resonance Crystals" },
+        { x = 39.0, y = 22.0, name = "Rocco Razzboom", note = "Bilgewater Quartermaster", currency = "Resonance Crystals" },
+        { x = 53.2, y = 72.6, name = "Shredz the Scrapper", note = "Venture Quartermaster", currency = "Resonance Crystals" },
     },
     [2472] = { -- Tazavesh, the Veiled Market (K'aresh / Manaforge Omega)
         { x = 43.2, y = 35.2, name = "Ta'sam", note = "Outside Tazarest (Manaforge Omega)", currency = "Resonance Crystals" },
+    },
+
+    ---------------------------------------------------------------------------
+    -- PLAYER HOUSING NEIGHBORHOODS (Patch 12.1.7)
+    ---------------------------------------------------------------------------
+    [2352] = { -- Founder's Point
+        { x = 56.3, y = 41.3, name = "Torm Swindel", note = "Theatre Decor Specialist (near stage)", currency = "Community Coupons" },
+        { x = 54.4, y = 32.8, name = "Holly Twinklebright", note = "Holiday Vendor", currency = "Gold" },
+        { x = 54.4, y = 32.8, name = "Burlee Jinglepocket", note = "Winter Veil Decor Specialist (from Dec 15) - verify coords", currency = "Enchanted Snowflake" },
+        { x = 52.2, y = 37.8, name = "Balen Starfinder", note = "Decor Vendor", currency = "Gold" },
+        { x = 52.0, y = 38.5, name = "Devin Slatesmith", note = "Decor Vendor", currency = "Gold" },
+    },
+    [2351] = { -- Razorwind Shores
+        { x = 41.4, y = 79.2, name = "Zin'nin", note = "Scorchsong Isle - Theatre Decor Specialist", currency = "Community Coupons" },
+        { x = 52.4, y = 54.2, name = "Jolli Maxiboom", note = "Holiday Vendor", currency = "Gold" },
+        { x = 52.4, y = 54.4, name = "Roz Copperpinch", note = "Winter Veil Decor Specialist (from Dec 15)", currency = "Enchanted Snowflake" },
+        { x = 53.6, y = 58.6, name = "Jehzar Starfall", note = "The Common - Decor Vendor", currency = "Gold" },
+        { x = 54.0, y = 58.8, name = "Merki", note = "The Common - Decor Vendor", currency = "Gold" },
     },
 
     ---------------------------------------------------------------------------
@@ -323,5 +387,86 @@ ns.VendorData = {
     },
     [2405] = { -- Voidstorm
         { x = 52.6, y = 72.8, name = "Void Researcher Aemely", note = "Voidstorm Decor Vendor", currency = "Voidlight Marl" },
+    },
+}
+    -------------------------------------------------------------------------------
+    -- TIMEWALKING VENDORS
+    -- Kept in their own table so a city can appear here AND in ns.VendorData
+    -- (a Lua table can't repeat a key). Each entry only shows during its
+    -- expansion's Timewalking week (see Timewalking.lua).
+    -------------------------------------------------------------------------------
+ns.TimewalkingVendorData = {
+    ---------------------------------------------------------------------------
+    -- CLASSIC & CATACLYSM (Stormwind / Orgrimmar)
+    ---------------------------------------------------------------------------
+    [84] = { -- Stormwind City
+        { x = 56.2, y = 19.6, name = "Bobadormu", note = "Classic Timewalking Vendor", currency = "Timewarped Badge", faction = "Alliance", timewalking = "CLASSIC" },
+        { x = 76.0, y = 17.6, name = "Kiatke", note = "Cataclysm Timewalking Vendor", currency = "Timewarped Badge", faction = "Alliance", timewalking = "CATA" },
+    },
+    [85] = { -- Orgrimmar
+        { x = 52.8, y = 83.8, name = "Bobadormu", note = "Classic Timewalking Vendor", currency = "Timewarped Badge", faction = "Horde", timewalking = "CLASSIC" },
+        { x = 52.0, y = 41.6, name = "Kiatke", note = "Cataclysm Timewalking Vendor", currency = "Timewarped Badge", faction = "Horde", timewalking = "CATA" },
+    },
+
+    ---------------------------------------------------------------------------
+    -- THE BURNING CRUSADE
+    ---------------------------------------------------------------------------
+    [111] = { -- Shattrath City
+        { x = 54.6, y = 39.6, name = "Cupri", note = "Terrace of Light - TBC Timewalking Vendor", currency = "Timewarped Badge", timewalking = "TBC" },
+    },
+
+    ---------------------------------------------------------------------------
+    -- WRATH OF THE LICH KING
+    ---------------------------------------------------------------------------
+    [125] = { -- Dalaran (Northrend)
+        { x = 51.0, y = 47.6, name = "Auzin", note = "Runeweaver Square - Wrath Timewalking Vendor", currency = "Timewarped Badge", timewalking = "WOTLK" },
+    },
+
+    ---------------------------------------------------------------------------
+    -- MISTS OF PANDARIA
+    ---------------------------------------------------------------------------
+    [554] = { -- Timeless Isle
+        { x = 43.0, y = 55.6, name = "Mistweaver Xia", note = "Celestial Court - MoP Timewalking Vendor", currency = "Timewarped Badge", timewalking = "MOP" },
+    },
+
+    ---------------------------------------------------------------------------
+    -- WARLORDS OF DRAENOR
+    ---------------------------------------------------------------------------
+    [622] = { -- Stormshield (Ashran)
+        { x = 37.0, y = 73.0, name = "Tempra", note = "Outside Hero's Rest Inn - WoD Timewalking Vendor", currency = "Timewarped Badge", faction = "Alliance", timewalking = "WOD" },
+    },
+    [624] = { -- Warspear (Ashran)
+        { x = 42.8, y = 54.8, name = "Kronnus", note = "Western Warspear - WoD Timewalking Vendor", currency = "Timewarped Badge", faction = "Horde", timewalking = "WOD" },
+    },
+
+    ---------------------------------------------------------------------------
+    -- LEGION
+    ---------------------------------------------------------------------------
+    [627] = { -- Dalaran (Broken Isles)
+        { x = 68.5, y = 48.6, name = "Aridormi", note = "Krasus' Landing - Legion Timewalking Vendor", currency = "Timewarped Badge", timewalking = "LEGION" },
+    },
+
+    ---------------------------------------------------------------------------
+    -- BATTLE FOR AZEROTH
+    ---------------------------------------------------------------------------
+    [1161] = { -- Boralus
+        { x = 70.8, y = 17.0, name = "Churbro", note = "BfA Timewalking Vendor", currency = "Timewarped Badge", faction = "Alliance", timewalking = "BFA" },
+    },
+    [1165] = { -- Dazar'alor
+        { x = 46.0, y = 94.8, name = "Churbro", note = "BfA Timewalking Vendor", currency = "Timewarped Badge", faction = "Horde", timewalking = "BFA" },
+    },
+
+    ---------------------------------------------------------------------------
+    -- SHADOWLANDS
+    ---------------------------------------------------------------------------
+    [1670] = { -- Oribos
+        { x = 56.2, y = 64.1, name = "Collector Ta'steld", note = "Ring of Fates - Shadowlands Timewalking Vendor", currency = "Timewarped Badge", timewalking = "SL" },
+    },
+
+    ---------------------------------------------------------------------------
+    -- DRAGONFLIGHT
+    ---------------------------------------------------------------------------
+    [2112] = { -- Valdrakken
+        { x = 81.6, y = 47.0, name = "Xydan", note = "Bronze Enclave - Dragonflight Timewalking Vendor", currency = "Timewarped Badge", timewalking = "DF" },
     },
 }

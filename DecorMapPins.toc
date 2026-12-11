@@ -1,10 +1,11 @@
-## Interface: 120105, 120100, 120001
+## Interface: 120107, 120105, 120100, 120001
 ## Title: Decor Map Pins
 ## Notes: Displays Housing Decor vendor icons on Continent, Zone, and City maps.
 ## Author: Aurora Avery
-## Version: 1.0.0
+## Version: 1.1.0
 ## IconTexture: Interface\AddOns\DecorMapPins\DecorIcon.png
 ## SavedVariables: DecorMapPinsDB
 
 Data.lua
+Timewalking.lua
 Core.lua
