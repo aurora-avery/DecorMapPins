@@ -69,7 +69,7 @@ The built-in database (`Data.lua`) covers the following expansions and regions:
 
 | Expansion | Regions / Hubs |
 |---|---|
-| **Midnight** | Silvermoon City (The Bazaar, profession shop signs, Epic Edition vendors, Delves vendor), Eversong Woods, Zul'Aman, Harandar, Voidstorm |
+| **Midnight** | Silvermoon City (The Bazaar, profession shop signs, Epic Edition vendors, Delves vendor, Decor Duels vendor), Eversong Woods, Zul'Aman, Harandar, Voidstorm |
 | **Timewalking (all expansions)** | Classic & Cataclysm (Stormwind / Orgrimmar), TBC (Shattrath), Wrath (Dalaran, Northrend), MoP (Timeless Isle), WoD (Stormshield / Warspear), Legion (Dalaran, Broken Isles), BfA (Boralus / Dazar'alor), Shadowlands (Oribos), Dragonflight (Valdrakken) |
 | **The War Within** | Dornogal (Forgegrounds, Foundation Hall, Brawler's Guild), Isle of Dorn, The Ringing Deeps, Hallowfall, City of Threads (Azj-Kahet), Undermine, Tazavesh / K'aresh |
 | **Dragonflight** | Valdrakken (Bank, The Parting Glass, Obsidian Enclave), The Waking Shores, The Azure Span, Thaldraszus, The Forbidden Reach, Amirdrassil / Bel'ameth |
@@ -87,6 +87,10 @@ The built-in database (`Data.lua`) covers the following expansions and regions:
 ---
 
 ## Changelog
+
+### 1.1.1
+- **New:** Disguised Decor Duel Vendor in Silvermoon City (Falconwing Square), who sells Decor Duels decor for Voidlight Marl.
+- Profession shop sign tooltips now show the achievement you need. Vendors hide each sign until you earn it (100 skill in that Midnight profession).
 
 ### 1.1.0
 - **New:** Timewalking vendors for every expansion, shown only during their Timewalking week (read from the in-game calendar). Added `/decortw`.

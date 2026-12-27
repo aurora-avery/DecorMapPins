@@ -2,7 +2,7 @@
 ## Title: Decor Map Pins
 ## Notes: Displays Housing Decor vendor icons on Continent, Zone, and City maps.
 ## Author: Aurora Avery
-## Version: 1.1.0
+## Version: 1.1.1
 ## IconTexture: Interface\AddOns\DecorMapPins\DecorIcon.png
 ## SavedVariables: DecorMapPinsDB
 
